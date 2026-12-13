@@ -20,8 +20,11 @@ package org.apache.maven.plugins.antrun;
 
 import java.io.BufferedOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.AccessDeniedException;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -52,7 +55,7 @@ class AntrunXmlPlexusConfigurationWriter {
         serializer.setProperty(
                 "http://xmlpull.org/v1/doc/properties.html#serializer-line-separator", System.lineSeparator());
         serializer.setProperty("http://xmlpull.org/v1/doc/properties.html#serializer-indentation", "  ");
-        try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(file))) {
+        try (BufferedOutputStream bos = new BufferedOutputStream(newOutputStream(file))) {
             serializer.setOutput(bos, AntRunMojo.UTF_8);
             serializer.startDocument(AntRunMojo.UTF_8, null);
             if (!customTaskPrefix.isEmpty()) {
@@ -64,6 +67,16 @@ class AntrunXmlPlexusConfigurationWriter {
             write(configuration, serializer);
             serializer.endTag(null, "project");
             serializer.endDocument();
+        }
+    }
+
+    private static OutputStream newOutputStream(File file) throws IOException {
+        try {
+            return Files.newOutputStream(file.toPath());
+        } catch (NoSuchFileException e) {
+            throw new IOException("No such file: " + file, e);
+        } catch (AccessDeniedException e) {
+            throw new IOException("Access denied: " + file, e);
         }
     }
 
