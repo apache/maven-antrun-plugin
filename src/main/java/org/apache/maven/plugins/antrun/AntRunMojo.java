@@ -269,6 +269,7 @@ public class AntRunMojo extends AbstractMojo {
             propertyPrefix = "";
         }
 
+        boolean targetNameExplicitlySet = target.getAttribute("name") != null;
         String antTargetName = target.getAttribute("name", DEFAULT_ANT_TARGET_NAME);
         target.setAttribute("name", antTargetName);
 
@@ -288,9 +289,10 @@ public class AntRunMojo extends AbstractMojo {
             // file.
             copyProperties(mavenProject, antProject);
 
-            getLog().info("Executing tasks");
+            String targetNameSuffix = targetNameExplicitlySet ? " " + antTargetName : "";
+            getLog().info("Executing task" + targetNameSuffix);
             antProject.executeTarget(antTargetName);
-            getLog().info("Executed tasks");
+            getLog().info("Executed task" + targetNameSuffix);
 
             copyProperties(antProject, mavenProject);
         } catch (BuildException e) {
