@@ -290,9 +290,9 @@ public class AntRunMojo extends AbstractMojo {
             copyProperties(mavenProject, antProject);
 
             String targetNameSuffix = targetNameExplicitlySet ? " " + antTargetName : "";
-            getLog().info("Executing task" + targetNameSuffix);
+            getLog().info("Executing target" + targetNameSuffix);
             antProject.executeTarget(antTargetName);
-            getLog().info("Executed task" + targetNameSuffix);
+            getLog().info("Executed target" + targetNameSuffix);
 
             copyProperties(antProject, mavenProject);
         } catch (BuildException e) {
