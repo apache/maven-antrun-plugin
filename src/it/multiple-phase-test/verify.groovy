@@ -18,32 +18,8 @@
  * under the License.
  */
 
-import java.io.*;
-import java.util.*;
-import java.util.regex.*;
+File phase1 = new File(basedir, "phase-1.txt")
+assert phase1.exists() : "Could not find Ant generated file: " + phase1
 
-import org.codehaus.plexus.util.*;
-
-try
-{
-    File phase1 = new File( basedir, "phase-1.txt" );
-    if ( ! phase1.exists() )
-    {
-        System.err.println( "Could not find Ant generated file: " + phase1 );
-        return false;
-    }
-
-    File phase2 = new File( basedir, "phase-2.txt" );
-    if ( ! phase2.exists() )
-    {
-        System.err.println( "Could not find Ant generated file: " + phase2 );
-        return false;
-    }
-}
-catch( Throwable t )
-{
-    t.printStackTrace();
-    return false;
-}
-
-return true;
+File phase2 = new File( basedir, "phase-2.txt" )
+assert phase2.exists() : "Could not find Ant generated file: " + phase2

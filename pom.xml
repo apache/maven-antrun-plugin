@@ -35,7 +35,7 @@ under the License.
   <description>Runs Ant scripts embedded in the POM</description>
 
   <prerequisites>
-    <maven>3.6.3</maven>
+    <maven>3.9.0</maven>
   </prerequisites>
 
   <scm>
@@ -49,8 +49,8 @@ under the License.
     <url>https://github.com/apache/maven-antrun-plugin/issues</url>
   </issueManagement>
   <ciManagement>
-    <system>Jenkins</system>
-    <url>https://ci-maven.apache.org/job/Maven/job/maven-box/job/maven-antrun-plugin/</url>
+    <system>GitHub</system>
+    <url>https://github.com/apache/maven-antrun-plugin/actions</url>
   </ciManagement>
   <distributionManagement>
     <site>
@@ -60,7 +60,12 @@ under the License.
   </distributionManagement>
 
   <properties>
+    <!-- the JUnit version maven-parent 50 manages -->
+    <versions.junit>5.14.4</versions.junit>
+    <!-- the name maven-parent 50 and older read; remove with the parent update -->
+    <versions.junit5>${versions.junit}</versions.junit5>
     <mavenVersion>3.9.16</mavenVersion>
+    <resolverVersion>1.9.27</resolverVersion>
     <version.xmlunit>2.14.0</version.xmlunit>
     <version.ant>1.10.18</version.ant>
 
@@ -84,6 +89,12 @@ under the License.
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-artifact</artifactId>
       <version>${mavenVersion}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven.resolver</groupId>
+      <artifactId>maven-resolver-api</artifactId>
+      <version>${resolverVersion}</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -209,7 +220,7 @@ under the License.
         <artifactId>maven-invoker-plugin</artifactId>
         <configuration>
           <scriptVariables>
-            <scriptVarVersionJunit>${versions.junit5}</scriptVarVersionJunit>
+            <scriptVarVersionJunit>${versions.junit}</scriptVarVersionJunit>
             <scriptVarVersionAnt>${version.ant}</scriptVarVersionAnt>
           </scriptVariables>
         </configuration>
