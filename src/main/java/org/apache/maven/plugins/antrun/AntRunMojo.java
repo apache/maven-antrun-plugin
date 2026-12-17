@@ -223,6 +223,7 @@ public class AntRunMojo extends AbstractMojo {
 
     /**
      * Specifies whether the Ant properties should propagate to the Maven properties.
+     * Exporting Ant properties never overwrites existing Maven project properties.
      * This only works when the ant task is inline in pom.xml, not when it's loaded from
      * an external ant build.xml file.
      *
@@ -478,8 +479,6 @@ public class AntRunMojo extends AbstractMojo {
         for (Map.Entry<String, Object> entry : antProps.entrySet()) {
             String key = entry.getKey();
             if (mavenProperties.getProperty(key) != null) {
-                getLog().warn("Ant property '" + key + "=" + mavenProperties.getProperty(key)
-                        + "' clashes with an existing Maven property, SKIPPING this Ant property propagation.");
                 continue;
             }
             // it is safe to call toString directly since the value cannot be null in Hashtable
