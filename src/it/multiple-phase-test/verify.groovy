@@ -18,26 +18,8 @@
  * under the License.
  */
 
-import java.io.File;
+File phase1 = new File(basedir, "phase-1.txt")
+assert phase1.exists() : "Could not find Ant generated file: " + phase1
 
-import org.codehaus.plexus.util.FileUtils;
-
-try
-{
-    File buildLog = new File( basedir, "build.log" );
-    String log = FileUtils.fileRead( buildLog );
-
-    if ( !log.contains( "[echo] From the pluginManagement" ) || 
-         !log.contains( "[echo] From the exec config" ) )
-    {
-        System.err.println( "Generated console output does not contain [echo] output: " + buildLog );
-        return false;
-    }
-}
-catch( Throwable t )
-{
-    t.printStackTrace();
-    return false;
-}
-
-return true;
+File phase2 = new File( basedir, "phase-2.txt" )
+assert phase2.exists() : "Could not find Ant generated file: " + phase2

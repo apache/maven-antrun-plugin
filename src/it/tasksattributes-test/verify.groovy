@@ -18,19 +18,8 @@
  * under the License.
  */
 
-import java.io.*;
+File buildLog = new File(basedir, "build.log")
+String log = buildLog.getText('UTF-8')
 
-String[] expectedFiles = {
-    "org/apache/maven/plugins/antrun/attach-artifact-test-with-prefix/1.0/attach-artifact-test-with-prefix-1.0.pom",
-    "org/apache/maven/plugins/antrun/attach-artifact-test-with-prefix/1.0/attach-artifact-test-with-prefix-1.0-cl.txt"
-};
-
-for ( String expectedFile : expectedFiles )
-{
-    File file = new File( localRepositoryPath, expectedFile );
-    System.out.println( "Checking for existence of " + file );
-    if ( !file.isFile() )
-    {
-        throw new Exception( "Missing file " + file );
-    }
-}
+assert log.indexOf("[echo] [ANTRUN-OUTPUT-MARKER:IF]") >= 0 : "Generated console output does not contain expected marker output"
+assert log.indexOf( "[echo] [ANTRUN-OUTPUT-MARKER:UNLESS]" ) < 0 : "Generated console output contains unexpected marker output"

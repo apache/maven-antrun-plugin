@@ -18,33 +18,12 @@
  * under the License.
  */
 
-import java.io.*;
-import java.util.*;
-import java.util.regex.*;
+import java.io.File
 
-import org.codehaus.plexus.util.*;
+File buildLog = new File(basedir, "build.log")
+String log = buildLog.getText('UTF-8')
 
-try
-{
-    File buildLog = new File( basedir, "build.log" );
-    String log = FileUtils.fileRead( buildLog );
-
-    if ( log.indexOf( "[echo] [ANTRUN-OUTPUT-MARKER:IF]" ) < 0 )
-    {
-        System.err.println( "Generated console output does not contain expected marker output" );
-        return false;
-    }
-
-    if ( log.indexOf( "[echo] [ANTRUN-OUTPUT-MARKER:UNLESS]" ) >= 0 )
-    {
-        System.err.println( "Generated console output contains unexpected marker output" );
-        return false;
-    }
-}
-catch( Throwable t )
-{
-    t.printStackTrace();
-    return false;
-}
-
-return true;
+assert log.contains("[echo] pom.xml: ptest = from commandline") &&
+log.contains("[echo] pom.xml: my.test.property = from commandline") &&
+log.contains("[echo] build.xml: ptest = from commandline") &&
+log.contains("[echo] build.xml: my.test.property = from commandline") : "Generated console output does not contain [echo] output: " + buildLog

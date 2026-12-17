@@ -18,32 +18,15 @@
  * under the License.
  */
 
-import java.io.*;
-import java.util.*;
-import java.util.regex.*;
+String[] expectedFiles = [
+    "org/apache/maven/plugins/antrun/attach-artifact-test-with-prefix/1.0/attach-artifact-test-with-prefix-1.0.pom",
+    "org/apache/maven/plugins/antrun/attach-artifact-test-with-prefix/1.0/attach-artifact-test-with-prefix-1.0-cl.txt"
+]
 
-import org.codehaus.plexus.util.*;
-
-try
-{
-    File phase1 = new File( basedir, "phase-1.txt" );
-    if ( ! phase1.exists() )
-    {
-        System.err.println( "Could not find Ant generated file: " + phase1 );
-        return false;
-    }
-
-    File phase2 = new File( basedir, "phase-2.txt" );
-    if ( ! phase2.exists() )
-    {
-        System.err.println( "Could not find Ant generated file: " + phase2 );
-        return false;
+for (String expectedFile : expectedFiles) {
+    File file = new File(localRepositoryPath, expectedFile)
+    System.out.println("Checking for existence of " + file)
+    if (!file.isFile()) {
+        throw new Exception("Missing file " + file)
     }
 }
-catch( Throwable t )
-{
-    t.printStackTrace();
-    return false;
-}
-
-return true;

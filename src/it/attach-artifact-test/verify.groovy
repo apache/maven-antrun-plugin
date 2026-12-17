@@ -18,21 +18,12 @@
  * under the License.
  */
 
-import java.io.*;
-import org.codehaus.plexus.util.*;
+String zipFilePath = "../../local-repo/antrun-plugin/test/antrun-plugin-attach-artifact-test/1.0-SNAPSHOT/antrun-plugin-attach-artifact-test-1.0-SNAPSHOT-foo.zip"
+File installedZipFile = new File(basedir, zipFilePath)
 
-try
-{
-    File xmlFile = new File( basedir, "echo.xml" );
-    String xml = FileUtils.fileRead( xmlFile, "UTF-8" );
-    if ( xml.indexOf( "<test" ) < 0 )
-    {
-        throw new IllegalStateException( "Bad XML output: " + xml );
-    }
-    return true;
-}
-catch( Throwable t )
-{
-    t.printStackTrace();
-    return false;
-}
+assert installedZipFile.exists() : "Zip file not installed: " + installedZipFile
+
+String zipWithouClassifierFilePath = "../../local-repo/antrun-plugin/test/antrun-plugin-attach-artifact-test/1.0-SNAPSHOT/antrun-plugin-attach-artifact-test-1.0-SNAPSHOT.zip"
+File installedZipWithouClassifierFile = new File( basedir, zipWithouClassifierFilePath )
+
+assert installedZipWithouClassifierFile.exists() : "Zip file (without classifier) not installed: " + installedZipWithouClassifierFile
