@@ -66,7 +66,7 @@ under the License.
     <versions.junit5>${versions.junit}</versions.junit5>
     <mavenVersion>3.9.16</mavenVersion>
     <resolverVersion>1.9.27</resolverVersion>
-    <version.xmlunit>2.14.0</version.xmlunit>
+    <version.xmlunit>2.14.1</version.xmlunit>
     <version.ant>1.10.18</version.ant>
 
     <project.build.outputTimestamp>2025-10-17T18:59:35Z</project.build.outputTimestamp>
