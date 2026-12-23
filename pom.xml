@@ -70,6 +70,8 @@ under the License.
     <version.ant>1.10.18</version.ant>
 
     <project.build.outputTimestamp>2025-10-17T18:59:35Z</project.build.outputTimestamp>
+    <!-- each IT forks its own Maven; override with -Dinvoker.parallelThreads=N -->
+    <invoker.parallelThreads>0.75C</invoker.parallelThreads>
   </properties>
 
   <dependencies>
@@ -219,6 +221,7 @@ under the License.
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-invoker-plugin</artifactId>
         <configuration>
+          <mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC</mavenOpts>
           <scriptVariables>
             <scriptVarVersionJunit>${versions.junit}</scriptVarVersionJunit>
             <scriptVarVersionAnt>${version.ant}</scriptVarVersionAnt>
